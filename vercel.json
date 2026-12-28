@@ -1,0 +1,1 @@
+{ "outputDirectory": "public", "buildCommand": null, "installCommand": "", "framework": null, "regions": ["bom1"], "rewrites": [{ "source": "/api/:p*", "destination": "/api/index?__p=:p*" }], "headers": [{ "source": "/(img|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }] }
