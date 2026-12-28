@@ -1,7 +1,7 @@
 // Kadi against a plain threshold alarm on trips neither has seen. All trips are simulated.
-import { CROPS } from './crops.js'; import { rng, gauss, simulate, STEP } from './sim.js'; import { analyse } from './analyse.js'; import { rate, stallRate, LIFE_SIGMA } from './shelf.js';
+import { CORE } from './crops.js'; import { rng, gauss, simulate, STEP } from './sim.js'; import { analyse } from './analyse.js'; import { rate, stallRate, LIFE_SIGMA } from './shelf.js';
 export function randomTrip(seed) {
-  const r = rng(seed * 104729 + 7), ids = Object.keys(CROPS), crop = ids[Math.floor(r() * ids.length)], f = [], pick = a => a[Math.floor(r() * a.length)];
+  const r = rng(seed * 104729 + 7), ids = CORE, crop = ids[Math.floor(r() * ids.length)], f = [], pick = a => a[Math.floor(r() * a.length)];
   if (r() < .30) f.push({ type: 'delay', stage: 'hub', hours: 1 + r() * 5 }); if (r() < .26) f.push({ type: 'cooling-off', stage: pick(['truck1', 'truck2']), at: r() * .5, hours: 1 + r() * 4 });
   if (r() < .14) f.push({ type: 'no-precool', stage: 'pack' }); if (r() < .3) f.push({ type: 'door-open', stage: pick(['truck1', 'truck2']), at: r() * .6, hours: .2 + r() * .8 }); if (r() < .12) f.push({ type: 'delay', stage: 'mandi', hours: 1 + r() * 3 });
   if (r() < .25) f.push({ type: 'spike', stage: pick(['truck1', 'truck2']), at: r() * .8, hours: STEP * (1 + Math.floor(r() * 3)), probe: Math.floor(r() * 4), value: 30 + r() * 20 }); if (r() < .15) f.push({ type: 'stuck', stage: pick(['truck1', 'truck2']), at: r() * .3, hours: 1 + r() * 2, probe: Math.floor(r() * 4) }); if (r() < .15) f.push({ type: 'dropout', stage: pick(['truck1', 'truck2']), at: r() * .5, hours: .3 + r(), probe: Math.floor(r() * 4) });

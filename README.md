@@ -10,16 +10,23 @@ Team Mariners. Demo for the idea round of LOOP 2.0, AgriTech PS 6 (Post-Harvest 
 ## See it in 2 minutes
 1. Open the site and scroll. One tomato crate goes from Pimpalgaon to Vashi. Move your cursor over the film for a heat view.
 2. In the truck section, press **Open the door** and watch the crates by the door warm first.
-3. Press **Open the app** and pick **Grapes**, a load that was kept cold. Under **Break it yourself** press **Cut the cooling** and watch the chain break.
+3. Press **Guided tour**, or open the app and pick **Grapes**, a load that was kept cold. Under **Break it yourself** press **Cut the cooling** and watch the chain break.
 4. Open **Kadi vs simple alarm**: the same trip under both alarms, then 200 new trips run on your own machine.
-5. Open **Handover record**: the loss shared in rupees, and a record that shows any edit.
+5. Press **Make a trip**: any crop (or type your own), the weather of any town on any date, your own route times and faults.
+6. Switch the role at the top. Grower, transporter, mandi agent and manager each get their own home screen, numbers and tools.
+7. Open **Handover record**: the loss shared in rupees, and a record that shows any edit.
 
 ## Run it
 ```
 python dev_server.py      # or: npm start
-npm test                  # 21 checks
+npm test                  # 25 checks
 ```
-Then open http://localhost:8000. Nothing to install: no packages, no keys. For Vercel, import the repo and deploy as it is.
+Then open http://localhost:8000. Nothing to install, and every monitoring feature works without a key. For Vercel, import the repo and deploy as it is.
+
+### Let Barfi answer any question (optional)
+Make a key in Google AI Studio, then add it in Vercel under Settings, Environment Variables as `GEMINI_API_KEY`, and redeploy. The key stays on the server (`ask.js`).
+Without a key Barfi still answers about loads, crop storage and sums, and looks up the rest on Wikipedia.
+Optional: `GEMINI_MODEL` picks the model, `ASK_DAILY_CAP` limits questions a day per running server (800 if not set). For a hard limit, set a quota on the key itself.
 
 ## What PS 6 asks for, and where it is
 | Asked | Where |
@@ -27,7 +34,7 @@ Then open http://localhost:8000. Nothing to install: no packages, no keys. For V
 | Read time-series readings per batch | `engine/sim.js` (simulator), `engine/ingest.js` (CSV), `POST /api/analyse` |
 | Flag readings outside the safe range, with duration | **Alerts** tab with a CSV download, `alertLog()` |
 | Spoilage-risk score and batch journey | Risk card, chain, heatmap, public trace page with a QR label |
-| Remaining shelf life with crop decay models | `engine/shelf.js`, 9 crops |
+| Remaining shelf life with crop decay models | `engine/shelf.js`, 45 crops plus any you describe |
 | Anomaly detection | `trust()` finds spikes, frozen probes and gaps |
 | Which stage caused the loss | `accountability()`, and `settle()` to share the loss |
 | Comparison with a simple threshold rule | Side by side on one trip (`simpleRings()`, `kadiCalls()`), then on hundreds (`engine/benchmark.js`) |
@@ -72,25 +79,17 @@ flowchart LR
 |---|---|
 | Simulated | Every trip, reading, person and holder |
 | From a source | Storage temperature, humidity and days: [FAO Table 5](https://www.fao.org/4/y4893e/y4893e06.htm). Tomato loss 11.61%: [WRI India citing NABCONS 2022](https://wri-india.org/node/45201) |
-| Our working values | How fast each crop ages with heat (Q10), chilling points, hours needed on the stall, prices, transport cost |
+| Our working values | The benchmark uses the first 9 crops. The other 36 take storage data from the same FAO table and the rest from us. |
+| Also ours | How fast each crop ages with heat (Q10), chilling points, hours needed on the stall, prices, transport cost |
 | Not proven yet | Real trucks. The test trips use the same kind of decay formula as Kadi, so real results will be worse. Hindi, Marathi and the 13 alert languages need a native speaker's check |
-| Needs internet | Only "Use today's Vashi weather" (Open-Meteo, no key) |
+| Needs internet | Weather by place (Open-Meteo, no key) and Barfi's open questions |
 | Pictures | Rendered by us in Blender. The people are 3D models, not photographs of real people. See `THIRD_PARTY.md` |
 
 ## How the pictures are made
-Scenes are modelled and path-traced in Blender, then brought to life in the browser. Each scene ships colour, depth and a mask of what may move.
-
-| In the render | In the browser (`public/js/film.js`) |
-|---|---|
-| Photo-scanned ground and rock, with real displaced geometry near the camera | Parallax occlusion mapping from the depth map |
-| Fractal trees with alpha-masked leaves and leaf translucency | Wind on leaves only |
-| Clear-coat metallic flake paint, ray-traced reflections | Ripple simulation and flow map on the wash tank: move your cursor through the water |
-| Mirror puddles, soft shadows, ambient occlusion | Light shafts, lit dust, drifting particles |
-| Volumetric light in the mandi, bloom, aerial perspective | Heat haze |
-| Motion blur on the moving truck, wheels turning | Quality steps down by itself on slow machines; still pictures with reduced motion |
-| Skin pores, wet eyes, 35 mm look and film grain; feathers and fur as strands | |
+Scenes are modelled and path-traced in Blender: photo-scanned ground and rock, fractal trees with see-through leaves, clear-coat paint, mirror puddles, soft shadows, volumetric light, motion blur, skin pores, modelled eyeballs with a clear front, film grain.
+In the browser (`public/js/film.js`) the camera only slides and zooms, so straight edges stay straight. The cursor shows a heat lens. With reduced motion set, the pictures stand still.
 
 ## API
-`GET /api/batches` · `GET /api/batches/KD-2417?hour=9.6` · `GET /api/crops` · `GET /api/benchmark?n=100` · `POST /api/analyse {crop, csv}` · `POST /api/simulate {crop, faults}`. Nothing sent is stored.
+`GET /api/batches` · `GET /api/batches/KD-2417?hour=9.6` · `GET /api/crops` · `GET /api/benchmark?n=100` · `POST /api/analyse {crop, csv}` · `POST /api/simulate {crop, faults}` · `POST /api/ask {q}`. We store nothing you send. Open questions go to Google's Gemini when a key is set.
 
 ![Command centre](docs/app.jpg)

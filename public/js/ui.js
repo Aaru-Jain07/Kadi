@@ -20,4 +20,4 @@ export function chain(trip, A, { labels = true, compact = false } = {}) {
 }
 const VOICES = () => window.speechSynthesis?.getVoices() || [];
 export function speak(text, tag) { const S = window.speechSynthesis; if (!S) return false; const v = VOICES().find(v => v.lang.replace('_', '-') === tag) || VOICES().find(v => v.lang.slice(0, 2) === tag.slice(0, 2)); if (!v && tag.slice(0, 2) !== 'en') return false; S.cancel(); const u = new SpeechSynthesisUtterance(text); u.lang = tag; if (v) u.voice = v; u.rate = .95; S.speak(u); return true; }
-export function toast(m) { let n = $('#toast'); if (!n) { n = el('div', { id: 'toast', role: 'status' }); document.body.append(n); } n.textContent = m; n.classList.add('on'); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('on'), 2600); }
+export function toast(m, act, f) { let n = $('#toast'); if (!n) { n = el('div', { id: 'toast', role: 'status' }); document.body.append(n); } n.replaceChildren(m, act ? el('button', { onclick: () => { n.classList.remove('on'); f(); } }, act) : ''); n.classList.add('on'); clearTimeout(n._t); n._t = setTimeout(() => n.classList.remove('on'), act ? 7000 : 2800); }

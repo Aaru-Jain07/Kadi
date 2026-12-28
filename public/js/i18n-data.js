@@ -1,3 +1,4 @@
+import { MORE } from './i18n-more.js';
 // key: [English, Hindi, Marathi]
 export const KEYS = {
   'ps.h': ['What problem statement 6 asks, answered.', 'समस्या कथन 6 की हर माँग का जवाब।', 'समस्या विधान 6 च्या प्रत्येक मागणीचे उत्तर.'],
@@ -10,7 +11,7 @@ export const KEYS = {
   'ps.3': ['Score the spoilage risk and show the journey', 'ख़राबी का ख़तरा और सफ़र दिखाना', 'नासाडीचा धोका आणि प्रवास दाखवणे'],
   'ps.3a': ['One number out of 100, on a chain of six holders from farm to mandi.', '100 में से एक अंक, खेत से मंडी तक छह लोगों की कड़ी पर।', '100 पैकी एक आकडा, शेत ते मंडई सहा जणांच्या साखळीवर.'],
   'ps.4': ['Predict shelf life for each crop', 'हर फसल की शेल्फ़-लाइफ़ का अनुमान', 'प्रत्येक पिकाच्या शेल्फ-लाइफचा अंदाज'],
-  'ps.4a': ['Hours left on the stall for nine crops, with a likely range.', 'नौ फसलों के लिए दुकान पर बचे घंटे, संभावित सीमा के साथ।', 'नऊ पिकांसाठी दुकानावर उरलेले तास, संभाव्य मर्यादेसह.'],
+  'ps.4a': ['Hours left on the stall for 45 crops, with a likely range.', '45 फसलों के लिए दुकान पर बचे घंटे, संभावित सीमा के साथ।', '45 पिकांसाठी दुकानावर उरलेले तास, संभाव्य मर्यादेसह.'],
   'ps.5': ['Find odd readings', 'अजीब रीडिंग पकड़ना', 'विचित्र नोंदी शोधणे'],
   'ps.5a': ['Jumps, frozen probes and gaps are set aside and never counted against anyone.', 'उछाल, अटके सेंसर और ख़ाली जगहें अलग रखी जाती हैं, किसी के ख़िलाफ़ नहीं गिनी जातीं।', 'उड्या, अडकलेले सेन्सर आणि रिकाम्या जागा बाजूला ठेवतात, कोणाविरुद्ध मोजत नाहीत.'],
   'ps.6': ['Show which stage caused the loss', 'किस चरण से नुकसान हुआ', 'कोणत्या टप्प्यामुळे नुकसान झाले'],
@@ -19,7 +20,7 @@ export const KEYS = {
   'ps.7a': ['Both run on the same trip, side by side. Then on 200 more, live.', 'दोनों एक ही सफ़र पर साथ-साथ चलते हैं। फिर 200 और पर, सामने।', 'दोन्ही एकाच फेरीवर शेजारी चालतात. मग आणखी 200 वर, समोर.'],
   'fu.h': ['From this demo to a real mandi', 'इस डेमो से असली मंडी तक', 'या डेमोपासून खऱ्या मंडईपर्यंत'],
   'fu.1': ['Now', 'अभी', 'आता'],
-  'fu.1p': ['Simulated readings, nine crops, tested on 400 trips. No hardware needed.', 'सिम्युलेटेड रीडिंग, नौ फसलें, 400 सफ़रों पर जाँच। हार्डवेयर की ज़रूरत नहीं।', 'सिम्युलेटेड नोंदी, नऊ पिके, 400 फेऱ्यांवर चाचणी. हार्डवेअरची गरज नाही.'],
+  'fu.1p': ['Simulated readings, 45 crops, tested on 400 trips. No hardware needed.', 'सिम्युलेटेड रीडिंग, 45 फसलें, 400 सफ़रों पर जाँच। हार्डवेयर की ज़रूरत नहीं।', 'सिम्युलेटेड नोंदी, 45 पिके, 400 फेऱ्यांवर चाचणी. हार्डवेअरची गरज नाही.'],
   'fu.2': ['First pilot', 'पहला पायलट', 'पहिला पायलट'],
   'fu.2p': ['One farmer group and one hub. Upload files from the loggers they already use, and check our hours against fruit actually sold.', 'एक किसान समूह और एक हब। उनके मौजूदा लॉगर की फ़ाइलें डालें और हमारे घंटे असली बिक्री से मिलाएँ।', 'एक शेतकरी गट आणि एक हब. त्यांच्या सध्याच्या लॉगरच्या फाइल्स टाका आणि आमचे तास प्रत्यक्ष विक्रीशी तपासा.'],
   'fu.3': ['Live trucks', 'लाइव ट्रक', 'थेट ट्रक'],
@@ -112,7 +113,7 @@ export const KEYS = {
   'p.h': ['Tested against the simple alarm.', 'साधारण अलार्म से मुक़ाबला।', 'साध्या अलार्मशी तुलना.'], 'p.p': ['400 simulated trips that were not used for tuning, with hidden faults, bad sensors and batches that age at their own pace.', '400 नकली सफ़र जो सेटिंग में इस्तेमाल नहीं हुए, छिपी गड़बड़ियों, ख़राब सेंसर और अलग-अलग गति से पकने वाले माल के साथ।', '400 सिम्युलेटेड फेऱ्या, ज्या सेटिंगसाठी वापरल्या नाहीत; लपलेले बिघाड, खराब सेन्सर आणि वेगवेगळ्या गतीने पिकणारा माल.'],
   'p.caught': ['Losing loads caught', 'पकड़े गए ख़राब माल', 'पकडलेले खराब माल'], 'p.false': ['Good loads flagged by mistake', 'अच्छा माल, गलत अलार्म', 'चांगला माल, चुकीचा इशारा'], 'p.lead': ['Warning before arrival', 'पहुँचने से पहले चेतावनी', 'पोहोचण्याआधी इशारा'], 'p.simple': ['Simple alarm', 'साधारण अलार्म', 'साधा अलार्म'], 'p.run': ['Run 200 new trips now', 'अभी 200 नए सफ़र चलाएँ', 'आता 200 नव्या फेऱ्या चालवा'], 'p.running': ['Running trip {n} of 200', 'सफ़र {n} / 200', 'फेरी {n} / 200'], 'p.note': ['Simple alarm: goes off after 5 hours in a row outside range, the delay that catches about as many losses as Kadi. Both were tested on simulated trips built with the same kind of decay formula, so real trucks will be harder.', 'साधारण अलार्म: 5 घंटे लगातार सीमा से बाहर रहने पर बजता है। दोनों की जाँच एक ही तरह के फ़ॉर्मूले से बने नकली सफ़रों पर हुई है, असली ट्रक ज़्यादा कठिन होंगे।', 'साधा अलार्म: सलग 5 तास मर्यादेबाहेर राहिल्यावर वाजतो. दोन्हींची चाचणी त्याच प्रकारच्या सूत्राने बनवलेल्या सिम्युलेटेड फेऱ्यांवर झाली; खरे ट्रक अधिक कठीण असतील.'],
   'x.h': ['What you get', 'आपको क्या मिलता है', 'तुम्हाला काय मिळते'],
-  'x.1h': ['Hours left, not just a red light', 'सिर्फ़ लाल बत्ती नहीं, बचे घंटे', 'फक्त लाल दिवा नाही, उरलेले तास'], 'x.1p': ['Shelf life for nine crops, worked out from the full temperature history, with a likely range.', 'नौ फसलों की शेल्फ़-लाइफ़, पूरे तापमान रिकॉर्ड से, संभावित सीमा के साथ।', 'नऊ पिकांचे शेल्फ-लाइफ, संपूर्ण तापमान नोंदीवरून, संभाव्य मर्यादेसह.'],
+  'x.1h': ['Hours left, not just a red light', 'सिर्फ़ लाल बत्ती नहीं, बचे घंटे', 'फक्त लाल दिवा नाही, उरलेले तास'], 'x.1p': ['Shelf life for 45 crops, worked out from the full temperature history, with a likely range.', '45 फसलों की शेल्फ़-लाइफ़, पूरे तापमान रिकॉर्ड से, संभावित सीमा के साथ।', '45 पिकांचे शेल्फ-लाइफ, संपूर्ण तापमान नोंदीवरून, संभाव्य मर्यादेसह.'],
   'x.2h': ['What to do next', 'आगे क्या करें', 'पुढे काय करायचे'], 'x.2p': ['Carry on, sell at a nearer mandi, or cool first. Kadi compares the money in each.', 'आगे बढ़ें, नज़दीकी मंडी में बेचें, या पहले ठंडा करें। कड़ी तीनों की कमाई की तुलना करती है।', 'पुढे जा, जवळच्या मंडईत विका, किंवा आधी गार करा. कडी तिन्हींची कमाई तुलना करते.'],
   'x.3h': ['Bad sensors spotted', 'ख़राब सेंसर की पहचान', 'खराब सेन्सर ओळखले'], 'x.3p': ['Spikes, frozen probes and gaps are set aside, so a loose wire never costs a driver his pay.', 'उछाल, अटके सेंसर और ख़ाली रीडिंग अलग रखी जाती हैं, ताकि ढीले तार से ड्राइवर का पैसा न कटे।', 'उड्या, अडकलेले सेन्सर आणि रिकाम्या नोंदी बाजूला ठेवतात, म्हणजे सैल वायरमुळे चालकाचे पैसे कापले जात नाहीत.'],
   'x.4h': ['A record nobody can quietly edit', 'रिकॉर्ड जिसे चुपचाप बदला न जा सके', 'गुपचूप बदलता न येणारी नोंद'], 'x.4p': ['Each handover is fingerprinted with the one before it. Change one number and the record shows where.', 'हर हैंडओवर पिछले से जुड़ी मुहर रखता है। एक अंक बदलें, रिकॉर्ड जगह दिखा देगा।', 'प्रत्येक हस्तांतरणाला मागच्याशी जोडलेली मोहर असते. एक आकडा बदला, नोंद जागा दाखवते.'],
@@ -160,3 +161,4 @@ export const DRIVER = {
   ur: ['اردو', 'ur-IN', h => `گرم ہو رہا ہے۔ بیچنے کے لیے تقریباً ${h} گھنٹے باقی ہیں۔`, { continue: 'چلتے رہیں، رکیں نہیں۔', nearer: 'قریبی منڈی جائیں۔', cool: 'پہلے کولڈ روم لے جائیں۔' }, 'مال'],
 };
 export const driverText = (l, id, h, act) => { const d = DRIVER[l]; return `${d[4]} ${id} ${d[2](h)} ${d[3][act]}`; };
+Object.assign(KEYS, MORE);
