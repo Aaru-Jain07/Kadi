@@ -68,7 +68,20 @@ flowchart LR
 | Our working values | How fast each crop ages with heat (Q10), chilling points, hours needed on the stall, prices, transport cost |
 | Not proven yet | Real trucks. The test trips use the same kind of decay formula as Kadi, so real results will be worse. Hindi, Marathi and the 13 alert languages need a native speaker's check |
 | Needs internet | Only "Use today's Vashi weather" (Open-Meteo, no key) |
-| Pictures | Rendered by us in Blender. See `THIRD_PARTY.md` |
+| Pictures | Rendered by us in Blender. The people are 3D models, not photographs of real people. See `THIRD_PARTY.md` |
+
+## How the pictures are made
+Scenes are modelled and path-traced in Blender, then brought to life in the browser. Each scene ships colour, depth and a mask of what may move.
+
+| In the render | In the browser (`public/js/film.js`) |
+|---|---|
+| Photo-scanned ground and rock, with real displaced geometry near the camera | Parallax occlusion mapping from the depth map |
+| Fractal trees with alpha-masked leaves and leaf translucency | Wind on leaves only |
+| Clear-coat metallic flake paint, ray-traced reflections | Ripple simulation and flow map on the wash tank: move your cursor through the water |
+| Mirror puddles, soft shadows, ambient occlusion | Light shafts, lit dust, drifting particles |
+| Volumetric light in the mandi, bloom, aerial perspective | Road dust and heat haze |
+| Motion blur on the moving truck, wheels turning | Quality steps down by itself on slow machines; still pictures with reduced motion |
+| Skin pores, wet eyes, 35 mm look and film grain; feathers and fur as strands | |
 
 ## API
 `GET /api/batches` · `GET /api/batches/KD-2417?hour=9.6` · `GET /api/crops` · `GET /api/benchmark?n=100` · `POST /api/analyse {crop, csv}` · `POST /api/simulate {crop, faults}`. Nothing sent is stored.
