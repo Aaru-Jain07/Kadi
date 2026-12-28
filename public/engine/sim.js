@@ -24,7 +24,7 @@ export function envOf(crop, stage, clock, w) {
     default: return { T: crop.opt, rh: 90 };
   }
 }
-// faults: {type, stage, at (fraction of stage), hours, probe, value}
+// faults: {type, stage, at (fraction of stage) or atH (hour of the trip), hours, probe, value}
 export function simulate({ crop = 'tomato', seed = 1, faults = [], weather = { mean: 27, amp: 7 }, start = 5.5, stages = STAGES } = {}) {
   const C = typeof crop === 'string' ? CROPS[crop] : crop, r = rng(seed * 7919 + 13);
   let t = 0; const legs = stages.map(s => {
@@ -38,7 +38,7 @@ export function simulate({ crop = 'tomato', seed = 1, faults = [], weather = { m
     const h = i * STEP, leg = legs.find(l => h < l.to - 1e-9) || legs[legs.length - 1], clock = start + h, amb = envOf(C, { kind: 'dock' }, clock, weather);
     const env = envOf(C, leg, clock, weather); let door = 0, off = 0;
     for (const f of faults) {
-      if (f.stage !== leg.id) continue; const a = leg.from + (f.at || 0) * (leg.to - leg.from); const on = h >= a && h < a + (f.hours ?? 99);
+      if (f.stage !== leg.id) continue; const a = f.atH ?? leg.from + (f.at || 0) * (leg.to - leg.from); const on = h >= a && h < a + (f.hours ?? 99);
       if (on && f.type === 'cooling-off') off = 1; if (on && f.type === 'door-open') door = 1; if (on && f.type === 'no-precool') off = 1;
     }
     PROBES.forEach((p, k) => {
@@ -50,7 +50,7 @@ export function simulate({ crop = 'tomato', seed = 1, faults = [], weather = { m
   }
   for (const f of faults) {
     const leg = legs.find(l => l.id === f.stage); if (!leg || f.probe == null) continue;
-    const a = Math.round((leg.from + (f.at || 0) * (leg.to - leg.from)) / STEP), b = Math.min(n, a + Math.max(1, Math.round((f.hours || STEP) / STEP)));
+    const a = Math.round((f.atH ?? leg.from + (f.at || 0) * (leg.to - leg.from)) / STEP), b = Math.min(n, a + Math.max(1, Math.round((f.hours || STEP) / STEP)));
     for (let i = a; i < b; i++) { if (f.type === 'stuck') temp[f.probe][i] = temp[f.probe][a]; if (f.type === 'spike') temp[f.probe][i] = f.value ?? 46; if (f.type === 'dropout') temp[f.probe][i] = null; }
   }
   return { crop: C, cropId: C.id, seed, start, weather, legs, total, time, temp, truth, rh, faults };

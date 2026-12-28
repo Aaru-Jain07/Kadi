@@ -41,7 +41,7 @@ const PF = `precision mediump float;varying float a,z;uniform vec3 tint;void mai
 // what moves in each scene. wind, water, heat haze, lit dust | smoke x, y, size, amount | sun x, y, -, shafts | motes amount and colour
 export const FX = {
   farm: { w: [1, 0, .15, 0], s: [0, 0, 1, 0], r: [.13, 1.0, 0, .55], m: [.34, 1, .86, .55] }, pack: { w: [.8, 1, .1, 0], s: [0, 0, 1, 0], r: [0, 0, 0, 0], m: [.09, .9, .97, 1] },
-  road: { w: [.7, 0, .7, 0], s: [.47, .17, .42, 1.7], r: [0, 0, 0, 0], m: [.05, 1, .95, .85] }, dock: { w: [.7, 0, 1.25, 0], s: [.12, .18, .36, .9], r: [0, 0, 0, 0], m: [.15, 1, .92, .75] }, mandi: { w: [0, 0, 0, 1], s: [0, 0, 1, 0], r: [0, 0, 0, 0], m: [.36, 1, .84, .60] } };
+  road: { w: [.7, 0, .7, 0], s: [0, 0, 1, 0], r: [0, 0, 0, 0], m: [0, 1, .95, .85] }, dock: { w: [.7, 0, 1.25, 0], s: [0, 0, 1, 0], r: [0, 0, 0, 0], m: [.15, 1, .92, .75] }, mandi: { w: [0, 0, 0, 1], s: [0, 0, 1, 0], r: [0, 0, 0, 0], m: [.36, 1, .84, .60] } };
 const OFF = { w: [0, 0, 0, 0], s: [0, 0, 1, 0], r: [0, 0, 0, 0], m: [0, 1, 1, 1] }, RW = 192, RH = 108;
 export class Film {
   constructor(canvas, shots, base = 'img/') {
