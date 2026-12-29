@@ -1,4 +1,4 @@
-import { MORE } from './i18n-more.js';
+import { MORE } from './i18n-more.js'; import { EASY } from './i18n-easy.js';
 // key: [English, Hindi, Marathi]
 export const KEYS = {
   'ps.h': ['What problem statement 6 asks, answered.', 'समस्या कथन 6 की हर माँग का जवाब।', 'समस्या विधान 6 च्या प्रत्येक मागणीचे उत्तर.'],
@@ -161,4 +161,4 @@ export const DRIVER = {
   ur: ['اردو', 'ur-IN', h => `گرم ہو رہا ہے۔ بیچنے کے لیے تقریباً ${h} گھنٹے باقی ہیں۔`, { continue: 'چلتے رہیں، رکیں نہیں۔', nearer: 'قریبی منڈی جائیں۔', cool: 'پہلے کولڈ روم لے جائیں۔' }, 'مال'],
 };
 export const driverText = (l, id, h, act) => { const d = DRIVER[l]; return `${d[4]} ${id} ${d[2](h)} ${d[3][act]}`; };
-Object.assign(KEYS, MORE);
+Object.assign(KEYS, MORE, EASY);

@@ -9,3 +9,6 @@
 | Weather (live, optional) | [Open-Meteo](https://open-meteo.com) | CC BY 4.0 |
 
 Truck, crates, tomatoes, plants, buildings and roads were modelled for this project. The truck is not any maker's vehicle.
+
+## District borders
+Local Government Directory (December 2023), through [ramSeraph/indian_admin_boundaries](https://github.com/ramSeraph/indian_admin_boundaries), CC0. Simplified for drawing (`public/geo`).

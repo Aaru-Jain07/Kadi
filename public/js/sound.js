@@ -1,0 +1,4 @@
+// Quiet clicks and a chime, made in the browser. Off until someone turns it on.
+let c, on = false; try { on = localStorage.getItem('kadi.sound') === '1'; } catch {}
+const note = (f, at = 0, d = .09, v = .05, type = 'sine') => { try { c ||= new (window.AudioContext || window.webkitAudioContext)(); c.resume(); const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + at; o.type = type; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + .008); g.gain.exponentialRampToValueAtTime(.0001, t + d); o.connect(g).connect(c.destination); o.start(t); o.stop(t + d + .02); } catch {} };
+export const sound = { get on() { return on; }, toggle() { on = !on; try { localStorage.setItem('kadi.sound', on ? '1' : '0'); } catch {} if (on) this.chime(); }, tap() { if (on) { note(520, 0, .05, .04, 'triangle'); note(210, 0, .04, .05); } }, chime() { if (on) [523, 659, 784].forEach((f, i) => note(f, i * .09, .5, .05)); } };
