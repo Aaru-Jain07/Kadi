@@ -57,3 +57,5 @@ dialog#pal{width:min(560px,calc(100vw - 24px));margin-top:10vh;padding:20px;bord
 @media(max-width:760px){.how3{grid-template-columns:1fr}.top #snd{display:none}.top{flex-wrap:nowrap;padding-left:10px;padding-right:10px}.top #tour{padding:0 9px;font-size:13.5px;white-space:nowrap}.top .logo{font-size:0;gap:0}.top select#lang{max-width:88px}.top select#role{max-width:92px}body:not([data-page=loads]) .top #role{display:none}}
 @media(max-width:760px){body[data-page=loads] .top{flex-wrap:wrap}body[data-page=loads] .top #role{order:9;max-width:none}}
 .pcf .pc2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;max-width:560px}.wx .pcf select{width:100%}.way{display:grid;grid-template-columns:1fr 1fr;gap:4px 26px;margin-bottom:14px}.way b{display:block;font-size:14px;color:var(--soft);font-weight:500}.way p{line-height:1.35}.way a{font-weight:700;color:var(--cold)}@media(max-width:760px){.way{grid-template-columns:1fr}}
+
+.tabs .mr{border-style:dashed;justify-content:center;text-align:center}.ctl2 .xt,.main.few .acts{display:none}.main:not(.few) .ctl2 .xt{display:inline-flex}.main.few .ctl2 small{display:none}

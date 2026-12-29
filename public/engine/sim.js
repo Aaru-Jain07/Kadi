@@ -25,7 +25,7 @@ export function envOf(crop, stage, clock, w) {
   }
 }
 // faults: {type, stage, at (fraction of stage) or atH (hour of the trip), hours, probe, value}
-export function simulate({ crop = 'tomato', seed = 1, faults = [], weather = { mean: 27, amp: 7 }, start = 5.5, stages = STAGES } = {}) {
+export function simulate({ crop = 'tomato', seed = 1, faults = [], weather = { mean: 27, amp: 7 }, start = 5.5, stages = STAGES, lag = 1 } = {}) {
   const C = typeof crop === 'string' ? CROPS[crop] : crop, r = rng(seed * 7919 + 13);
   let t = 0; const legs = stages.map(s => {
     const extra = faults.filter(f => f.type === 'delay' && f.stage === s.id).reduce((a, f) => a + f.hours, 0);
@@ -42,7 +42,7 @@ export function simulate({ crop = 'tomato', seed = 1, faults = [], weather = { m
       if (on && f.type === 'cooling-off') off = 1; if (on && f.type === 'door-open') door = 1; if (on && f.type === 'no-precool') off = 1;
     }
     PROBES.forEach((p, k) => {
-      let target = off ? amb.T - 1 : env.T, tau = p.tau * (leg.kind === 'precool' ? 0.55 : 1);
+      let target = off ? amb.T - 1 : env.T, tau = p.tau * lag * (leg.kind === 'precool' ? 0.55 : 1);
       if (door) { target = env.T + (amb.T - env.T) * [0.12, 0.2, 0.4, 0.85][k]; }
       cur[k] += (target - cur[k]) * (1 - Math.exp(-STEP / tau)); truth[k].push(cur[k]); temp[k].push(+(cur[k] + gauss(r) * 0.14).toFixed(2));
     });

@@ -13,7 +13,7 @@ Team Mariners. Demo for the idea round of LOOP 2.0, AgriTech PS 6 (Post-Harvest 
 | **What it is** | A load of fruit or vegetables gets a sealed record that passes from phone to phone. Kadi counts the selling hours left and names the handover that cost the rest. |
 | **Try it** | Open the site, press **I am sending a load**, and answer eleven easy questions. Send the link to a second phone and press **I am the driver**. |
 | **Only looking?** | **Open the sample loads**, or press **Guided tour** and then **Play by itself**. |
-| **What is ours** | Blame follows the cause, not the last person holding the load. On the main sample trip Kadi puts 98% on the hub, against 66% with a simple rule. |
+| **What is ours** | Blame follows the cause, not the last person holding the load. In about 400 test trips with one planted fault, Kadi named the right holder in 100%, a simple rule in 62%. |
 | **Limits** | Sample trips are simulated. Real loads use a few readings by hand, so the hours are an estimate. |
 
 ## One load, three phones
@@ -30,7 +30,8 @@ sequenceDiagram
   A->>G: result, hours left, who lost them
   G->>G: money check, letter, follow up until paid
 ```
-- **The link holds the whole record**, so it needs no server. Every entry carries the fingerprint of the one before it. A changed link is refused.
+- **The link holds the whole record**, so it needs no server. Every entry carries the fingerprint of the one before it. If one entry is changed, the link is refused. Someone could still rebuild the whole record, so every person gets a short seal number to compare, and the grower's phone refuses a record that does not match its own.
+- **No name without a signature.** Each person who receives a load says whether it came straight from the last holder. If not, Kadi says nobody signed for that gap and names no one.
 - **The code also carries photos.** The phone locks everything first (AES-256). The server never gets the code, and keeps locked text for 60 days.
 - It works without signal after the first visit.
 
@@ -60,7 +61,7 @@ Barfi asks each question aloud and a small hand shows where to press. Everything
 ## Run it
 ```
 python dev_server.py      # or: npm start
-npm test                  # 33 checks
+npm test                  # 37 checks
 ```
 Then open http://localhost:8000. Nothing to install, and every monitoring feature works without a key. For Vercel, import the repo and deploy as it is.
 
@@ -87,7 +88,19 @@ Optional: `GEMINI_MODEL` picks the model, `ASK_DAILY_CAP` limits questions a day
 ## The idea that is ours
 Fruit stays warm for hours after a bad stop. A simple rule then blames the next truck, because the load was hot while that truck had it.
 Kadi removes one holder's extra heat, lets the leftover heat fade the way fruit really cools, replays the trip and counts the hours that come back.
-On the main demo trip the simple rule puts 66% on the hub and 17% on the second truck. Kadi puts 98% on the hub.
+In the main sample the crates stand nearly nine hours on a hot dock. A good hub would have kept the risk under 10%. As it went, the load arrives with a 59% chance of not lasting long enough to sell.
+
+### Does it name the right holder?
+We planted faults in about 400 simulated trips for each row, so the true answer was known (`engine/blametest.js`).
+
+| Holder who cost the most | Kadi | Simple rule |
+|---|---|---|
+| One fault | 100% | 62% |
+| Two faults | 98% | 78% |
+| Two faults, fruit warms 1.6 times slower than Kadi assumes | 95% | 69% |
+| Two faults, fruit warms in 0.6 of the time Kadi assumes | 93% | 83% |
+
+These trips have a sensor reading every five minutes. Real loads with a few hand readings are less certain.
 
 ```mermaid
 flowchart LR
@@ -127,7 +140,7 @@ flowchart LR
 | Our working values | The benchmark uses the first 9 crops. The other 36 take storage data from the same FAO table and the rest from us. |
 | Also ours | How fast each crop ages with heat (Q10), chilling points, hours needed on the stall, prices, transport cost |
 | Law and subsidy | [Rule 20, Maharashtra market rules](https://future.indiankanoon.org/doc/82456697/), [Section 16, Carriage by Road Act](https://lawgist.in/carriage-by-road-act/16), [PIB on cold storage subsidy](https://pib.gov.in/PressReleasePage.aspx?PRID=2146934). Checked 29 December 2026. We are students, not lawyers |
-| Seal | Shows a record was not changed after sealing. It cannot stop someone typing a false number the first time |
+| Seal | Shows a single entry was not changed after sealing. A record rebuilt from the start is only caught by comparing seal numbers, or by a phone that already holds the original. It cannot stop someone typing a false number the first time |
 | Not proven yet | No sign-in, so a holder's name is only what they typed. Real trucks. The test trips use the same kind of decay formula as Kadi, so real results will be worse. Hindi, Marathi and the 13 alert languages need a native speaker's check |
 | Needs internet | Weather (Open-Meteo, no key), official warnings (NDMA SACHET), codes, and Barfi's open questions |
 | Pictures | Rendered by us in Blender. The people are 3D models, not photographs of real people. See `THIRD_PARTY.md` |
@@ -137,6 +150,6 @@ Scenes are modelled and path-traced in Blender: photo-scanned ground and rock, f
 In the browser (`public/js/film.js`) the camera only slides and zooms, so straight edges stay straight. The cursor shows a heat lens. With reduced motion set, the pictures stand still.
 
 ## API
-`GET /api/batches` · `GET /api/batches/KD-2417?hour=9.6` · `GET /api/crops` · `GET /api/benchmark?n=100` · `POST /api/analyse {crop, csv}` · `POST /api/simulate {crop, faults}` · `POST /api/ask {q}`. `GET·POST /api/pass` carries locked loads, `GET /api/alerts` reads the SACHET feed. Apart from locked loads sent by code, we store nothing. Open questions go to Google's Gemini when a key is set.
+`GET /api/batches` · `GET /api/batches/KD-2417?hour=15` · `GET /api/crops` · `GET /api/benchmark?n=100` · `POST /api/analyse {crop, csv}` · `POST /api/simulate {crop, faults}` · `POST /api/ask {q}`. `GET·POST /api/pass` carries locked loads, `GET /api/alerts` reads the SACHET feed. Apart from locked loads sent by code, we store nothing. Open questions go to Google's Gemini when a key is set.
 
 ![Command centre](docs/app.jpg)
