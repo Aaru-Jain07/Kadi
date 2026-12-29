@@ -3,7 +3,9 @@
 import { CROPS, addCrop } from './crops.js'; import { simulate, ambient, TAU, STAGES } from './sim.js'; import { toTrip } from './ingest.js'; import { analyse } from './analyse.js'; import { sha256 } from './ledger.js';
 const H = 36e5, ZERO = '0'.repeat(64);
 export const NEXT = { driver: ['truck1', 'truck2'], hub: ['hub'], agent: ['mandi'] }, ORDER = STAGES.map(s => s.id);
-const body = (load, h) => JSON.stringify([load.id, load.crop, load.qty, h.n, h.stage, h.who, h.at, h.temp, h.how, h.cold ?? null, h.bad ?? null, h.ph || [], h.note || '', h.prev]);
+// From version 2 the places are sealed too, so nobody can change where a load was going.
+const adr = a => a ? [a.st || '', a.di || '', a.ad || '', a.pin || ''] : null;
+const body = (load, h) => JSON.stringify([load.id, load.crop, load.qty, h.n, h.stage, h.who, h.at, h.temp, h.how, h.cold ?? null, h.bad ?? null, h.ph || [], h.note || '', h.prev, ...(load.v >= 2 ? [load.from, load.to, adr(load.fromA), adr(load.toA)] : [])]);
 export const seal = (load, h) => sha256(body(load, h));
 export function addHop(load, h) { const last = load.hops.at(-1), e = { ...h, n: load.hops.length + 1, prev: last?.hash || ZERO }; if (last && (ORDER.indexOf(e.stage) <= ORDER.indexOf(last.stage))) throw Error('order'); if (last) e.at = Math.max(e.at, last.at + 6e4); e.hash = seal(load, e); load.hops.push(e); return e; }
 export function check(load) { let prev = ZERO; for (const h of load.hops) { if (h.prev !== prev || seal(load, h) !== h.hash) return { ok: false, at: h.n }; prev = h.hash; } return { ok: true }; }
@@ -14,7 +16,8 @@ export function clean(x) {
     if (!x || typeof x.id !== 'string' || !/^KL-[A-Z0-9]{5}$/.test(x.id) || !Array.isArray(x.hops) || !x.hops.length || x.hops.length > 6) return null; if (x.own) addCrop(x.own); if (!Object.hasOwn(CROPS, x.crop)) return null;
     const s = (v, n) => typeof v === 'string' ? v.slice(0, n) : '', num = (v, a, b, d) => Number.isFinite(v) && v >= a && v <= b ? v : d, hops = x.hops.map(h => { if (!ORDER.includes(h.stage) || !Number.isFinite(h.temp) || h.temp < -30 || h.temp > 70 || !Number.isFinite(h.at) || !/^[0-9a-f]{64}$/.test(h.hash)) throw 0; const o = { n: h.n, stage: h.stage, who: s(h.who, 60), at: h.at, temp: h.temp, how: h.how === 'felt' ? 'felt' : 'read', prev: s(h.prev, 64), hash: h.hash }; if (typeof h.cold === 'boolean') o.cold = h.cold; if (Number.isFinite(h.bad)) o.bad = num(h.bad, 0, 100, 0); if (Array.isArray(h.ph)) o.ph = h.ph.slice(0, 2).map(p => s(p, 64)); if (h.note) o.note = s(h.note, 200); return o; });
     if (hops.some((h, i) => i && (h.at <= hops[i - 1].at || ORDER.indexOf(h.stage) <= ORDER.indexOf(hops[i - 1].stage)))) return null;
-    return { id: x.id, real: true, crop: x.crop, ...(x.own ? { own: CROPS[x.crop].custom } : {}), qty: num(x.qty, 1, 1e6, 1000), price: num(x.price, 1, 99999, undefined), from: s(x.from, 60), to: s(x.to, 60), wx: { mean: num(x.wx?.mean, -20, 55, 27), amp: num(x.wx?.amp, 0, 20, 7), place: s(x.wx?.place, 80) }, ...(x.demo ? { demo: true } : {}), hops };
+    const A = a => a && typeof a === 'object' ? Object.fromEntries([['st', 20], ['di', 60], ['ad', 90], ['pin', 6]].map(([k, n]) => [k, s(a[k], n)]).filter(z => z[1])) : undefined, fa = A(x.fromA), ta = A(x.toA), ll = Math.abs(x.wx?.lat) <= 90 && Math.abs(x.wx?.lon) <= 180;
+    return { id: x.id, ...(x.v >= 2 ? { v: 2 } : {}), ...(fa ? { fromA: fa } : {}), ...(ta ? { toA: ta } : {}), real: true, crop: x.crop, ...(x.own ? { own: CROPS[x.crop].custom } : {}), qty: num(x.qty, 1, 1e6, 1000), price: num(x.price, 1, 99999, undefined), from: s(x.from, 60), to: s(x.to, 60), wx: { mean: num(x.wx?.mean, -20, 55, 27), amp: num(x.wx?.amp, 0, 20, 7), place: s(x.wx?.place, 80), ...(ll ? { lat: +x.wx.lat, lon: +x.wx.lon } : {}) }, ...(x.demo ? { demo: true } : {}), hops };
   } catch { return null; }
 }
 // Between two readings we only know both ends, so the line in between is straight. After the last reading the load drifts

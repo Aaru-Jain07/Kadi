@@ -42,6 +42,7 @@ sequenceDiagram
 | **Today** | Hours left, what to do next, and a plan that ticks itself and opens the next step |
 | **Loads** | Real and sample loads: chain, chart, heatmap, alerts, blame, loss sharing, make any trip |
 | **Heat** | Seven days for any place, the coolest eight hours to travel, a district map for every state, official warnings |
+| **Places** | State, district, address and PIN for both ends, sealed with the load. They set the weather, the letter and the driver's directions |
 | **Money** | Five questions that show what could stop the payment, the law in short, a letter, and follow-up with dates |
 | **Papers**, **Questions**, **Rules** | What to keep, 14 answers read aloud, and every rule with its source and a test you can run |
 
@@ -59,7 +60,7 @@ Barfi asks each question aloud and a small hand shows where to press. Everything
 ## Run it
 ```
 python dev_server.py      # or: npm start
-npm test                  # 32 checks
+npm test                  # 33 checks
 ```
 Then open http://localhost:8000. Nothing to install, and every monitoring feature works without a key. For Vercel, import the repo and deploy as it is.
 
