@@ -145,6 +145,10 @@ flowchart LR
 | Needs internet | Weather (Open-Meteo, no key), official warnings (NDMA SACHET), codes, and Barfi's open questions |
 | Pictures | Rendered by us in Blender. The people are 3D models, not photographs of real people. See `THIRD_PARTY.md` |
 
+## How AI was used
+
+This idea-round demo was made before the event, with much of the code written by Claude (Anthropic). Our team chose the problem and directed the features. We will write new code in the finale, following the organisers' rules.
+
 ## How the pictures are made
 Scenes are modelled and path-traced in Blender: photo-scanned ground and rock, fractal trees with see-through leaves, clear-coat paint, mirror puddles, soft shadows, volumetric light, motion blur, skin pores, modelled eyeballs with a clear front, film grain.
 In the browser (`public/js/film.js`) the camera only slides and zooms, so straight edges stay straight. The cursor shows a heat lens. With reduced motion set, the pictures stand still.
