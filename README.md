@@ -8,6 +8,8 @@ Team Mariners. Demo for the idea round of LOOP 2.0, AgriTech PS 6 (Post-Harvest 
 ![The hub breaking the chain](docs/film.jpg)
 
 ## 60 seconds for judges
+
+Press **See it work** on the first screen to go straight to the app. The short film can be skipped.
 | | |
 |---|---|
 | **What it is** | A load of fruit or vegetables gets a sealed record that passes from phone to phone. Kadi counts the selling hours left and names the handover that cost the rest. |
