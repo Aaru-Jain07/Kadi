@@ -49,7 +49,7 @@ sequenceDiagram
 | **Money** | Five questions that show what could stop the payment, the law in short, a letter, and follow-up with dates |
 | **Papers**, **Questions**, **Rules** | What to keep, 14 answers read aloud, and every rule with its source and a test you can run |
 
-Barfi asks each question aloud and a small hand shows where to press. Everything is in English, Hindi and Marathi. **Ctrl K** finds any load, page or question.
+Barfi asks each question aloud and a small hand shows where to press. Everything is in English, Hindi and Marathi. The phone's Back button goes back one question, and answers stay on the phone until they are signed. **Ctrl K** finds any load, page or question.
 
 ## Try the engine in 2 minutes
 1. Open the site and scroll. One tomato crate goes from Pimpalgaon to Vashi. Move your cursor over the film for a heat view.
@@ -57,7 +57,7 @@ Barfi asks each question aloud and a small hand shows where to press. Everything
 3. Press **Guided tour**, or open the app and pick **Grapes**, a load that was kept cold. Under **Break it yourself** press **Cut the cooling** and watch the chain break.
 4. Open **Kadi vs simple alarm**: the same trip under both alarms, then 200 new trips run on your own machine.
 5. Press **Make a trip**: any crop (or type your own), the weather of any town on any date, your own route times and faults.
-6. Switch the role at the top. Grower, transporter, mandi agent and manager each get their own home screen, numbers and tools.
+6. Switch the role at the top. Grower, transporter, hub, mandi agent and manager each get their own home screen, numbers and tools.
 7. Open **Handover record**: the loss shared in rupees, and a record that shows any edit.
 
 ## Run it
@@ -103,6 +103,8 @@ We planted faults in about 400 simulated trips for each row, so the true answer 
 | Two faults, fruit warms in 0.6 of the time Kadi assumes | 93% | 83% |
 
 These trips have a sensor reading every five minutes. Real loads with a few hand readings are less certain.
+
+For loads passed by hand, the name also follows the cause: someone who takes a hot load and cools it is not named for the heat (`cause()` in `engine/passport.js`). If a handover was skipped, Kadi names nobody.
 
 ```mermaid
 flowchart LR

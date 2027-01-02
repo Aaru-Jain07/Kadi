@@ -29,8 +29,19 @@ export function tripOfLoad(load, now = Date.now()) {
   T.gaps = {}; load.hops.forEach((h, i) => { if (i && h.gap) T.gaps[load.hops[i - 1].stage] = { a: load.hops[i - 1].who, b: h.who }; }); return T;
 }
 export function read(load, now = Date.now()) { const trip = tripOfLoad(load, now), A = analyse(trip), last = load.hops.at(-1), C = trip.crop, m = Math.max(0, A.stallAtMandi.mid); return { trip, A, left: m, measured: load.hops.filter(h => h.how === 'read').length, warm: last.temp > C.safe[1], frozen: last.temp < C.safe[0], broken: A.broken }; }
-// what changed between the last two holders, in the words a person would use
-export function compare(load) { const [a, b] = load.hops.slice(-2), C = CROPS[load.crop]; if (!b) return null; const grew = (b.bad || 0) - (a.bad || 0), warmer = b.temp - a.temp; const field = a.stage === 'farm' && !a.cold; /* fruit comes off the plant warm: that is nobody's fault */ return { from: a.who, to: b.who, gap: !!b.gap, grew, warmer, field, ok: grew < 8 && (field || b.temp <= C.safe[1] + 1 && b.temp >= C.safe[0] - 1) }; }
+// What changed at the last handover, and whose hands it happened in. Blame follows the cause: a holder who took a hot load and cooled it
+// is not named for the heat, so we walk back to the one who let it leave the safe range.
+export function compare(load) {
+  const H0 = load.hops, n = H0.length, [a, b] = H0.slice(-2), C = CROPS[load.crop]; if (!b) return null;
+  const off = h => Math.max(0, h.temp - C.safe[1], C.safe[0] - h.temp), isField = h => h.stage === 'farm' && !h.cold; /* fruit comes off the plant warm: that is nobody's fault */
+  const grew = (b.bad || 0) - (a.bad || 0), field = isField(a), ok = grew < 8 && (field || off(b) <= 1); let k = n - 2;
+  if (!ok) { while (k > 0 && off(H0[k]) > 1 && off(H0[k + 1]) <= off(H0[k]) + 1) k--;
+    // the heat came from the field and nobody let it rise again: name whoever carried it warm the longest
+    if (k === 0 && n > 2 && isField(H0[0])) { const heat = i => (off(H0[i]) + off(H0[i + 1])) * (H0[i + 1].at - H0[i].at); k = 1; for (let i = 2; i < n - 1; i++) if (heat(i) > heat(k)) k = i; } }
+  return { from: H0[k].who, to: H0[k + 1].who, gap: !!H0[k + 1].gap, grew, warmer: b.temp - a.temp, field, ok };
+}
+// The same answer on every screen: when the hours already show who cost the load its life, that name wins.
+export function cause(load, R = read(load, load.hops.at(-1).at)) { const c = compare(load); if (!c) return null; if (R.A.gap) return { ...c, ok: false, gap: true, from: R.A.gap.a, to: R.A.gap.b }; return R.broken?.holder ? { ...c, ok: false, gap: false, from: R.broken.holder } : c; }
 // how well this record would stand up if someone argued: out of 100
 export function strength(load, { photos = 0, papers = 0 } = {}) { const n = load.hops.length, m = load.hops.filter(h => h.how === 'read').length; return [['facts', 20, 20], ['temp', Math.round(25 * m / n), 25], ['photos', Math.min(20, photos * 10), 20], ['next', n > 1 ? 20 : 0, 20], ['papers', Math.min(15, papers * 5), 15]]; }
 // A short number from a seal, easy to read out. Each seal covers every entry before it, so if a person's own number matches, nothing up to them was changed.

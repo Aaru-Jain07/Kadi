@@ -1,7 +1,7 @@
 // Each role gets its own home screen, its own numbers and its own set of tools.
 import { t, getLang, DRIVER, driverText } from './i18n.js'; import { el, inr, clock, cropName, speak, toast, dur } from './ui.js'; import { settle } from '../engine/extras.js'; import { options, analyse } from '../engine/analyse.js';
-export const ROLES = ['manager', 'grower', 'driver', 'trader'];
-export const ROLE_TABS = { manager: ['journey', 'alerts', 'test', 'record', 'plan', 'fleet', 'add'], grower: ['home', 'record', 'plan', 'journey'], driver: ['home', 'alerts', 'journey'], trader: ['home', 'record', 'alerts', 'journey'] };
+export const ROLES = ['manager', 'grower', 'driver', 'hub', 'trader'];
+export const ROLE_TABS = { manager: ['journey', 'alerts', 'test', 'record', 'plan', 'fleet', 'add'], grower: ['home', 'record', 'plan', 'journey'], driver: ['home', 'alerts', 'journey'], hub: ['home', 'record', 'alerts', 'journey'], trader: ['home', 'record', 'alerts', 'journey'] };
 // full price if the load can last the whole selling time, less in step with the hours it is short
 export const share = A => Math.min(1, A.stallAtMandi.mid / A.sell);
 export const grade = A => { const r = A.stallAtMandi.mid / A.sell; return r >= 1 ? 1 : r >= .7 ? 2 : 3; };
@@ -14,11 +14,11 @@ export function kpis(role, { trip, A, qty, price }) {
   if (role === 'grower') { const L = settle(trip, A, { qty, price }).loss; return [K(t('kg.loss'), inr(L), '', t('kg.lossp'), L >= 100 ? 'bad' : ''), left(), risk()]; }
   if (role === 'driver') { const s = spare(trip, A), x = next(trip, A); return [temp(), K(t('kd.spare'), s > 0 ? String(n(s)) : '0', t('u.h'), t(s > 0 ? 'kd.sparep' : 'kd.spare0'), s < 3 ? 'bad' : ''), K(t('kd.next'), x ? clock(trip, x.at) : clock(trip, trip.total), '', x ? t('kd.nextp', { s: t('s.' + x.leg.id) }) : t('o.done'))]; }
   if (role === 'trader') { const g = grade(A), P = price ?? trip.crop.price; return [K(t('kt.grade'), 'ABC'[g - 1], '', t('y.g' + g), g === 3 ? 'bad' : ''), left(), K(t('kt.pay'), inr1(P * share(A)), t('kt.kg'), t('kt.payp', { p: inr1(P) }))]; }
-  return [risk(), left(), temp()];
+  return role === 'hub' ? [temp(), left(), risk()] : [risk(), left(), temp()];
 }
 const inr1 = x => '₹' + Math.max(0, x).toFixed(x < 100 ? 1 : 0).replace(/\.0$/, ''), H = (k, sub, v) => [el('h2', { style: 'font-size:26px' }, t(k)), el('p', { class: 'lead' }, t(sub, v))];
 const copy = async s => { try { await navigator.clipboard.writeText(s); toast(t('hm.copied')); } catch { toast(t('hm.nocopy')); } };
-export function home(P, role, ctx) { ({ grower, driver, trader })[role](P, ctx); }
+export function home(P, role, ctx) { ({ grower, driver, hub, trader })[role](P, ctx); }
 function grower(P, { cur, trip, A, price, setPrice, store, save, go }) {
   const S = settle(trip, A, { qty: cur.qty, price }), top = S.parts.slice().sort((a, b) => b.amount - a.amount)[0], some = S.loss >= 100 && top, msg = some ? t('hg.msg', { id: cur.id, c: cropName(trip.crop), q: cur.qty.toLocaleString('en-IN'), h: top.holder, x: n(top.hours), s: t('s.' + top.id), r: inr(top.amount) }) : t('hg.msgok', { id: cur.id, c: cropName(trip.crop), h: n(A.stallAtMandi.mid) });
   const box = el('textarea', { rows: 6, 'aria-label': t('hg.note') }, msg); box.value = msg;
@@ -31,6 +31,11 @@ function driver(P, { cur, trip, A, store, go }) {
   const count = el('p', { class: 'note' }), tell = () => count.textContent = t('hd.count', { a: done.size, b: JOBS.length }); tell();
   const alert = () => { const L = store('dlang') || getLang(), sel = el('select', { class: 'lang', 'aria-label': t('hd.lang'), onchange: e => { store('dlang', e.target.value); driver(P, { cur, trip, A, store, go }); } }, ...Object.entries(DRIVER).map(([k, d]) => el('option', { value: k, selected: k === L }, d[0]))), txt = driverText(L, cur.id, n(A.stallAtMandi.mid), best); return el('div', { class: 'say2' }, el('blockquote', { lang: L, dir: L === 'ur' ? 'rtl' : 'ltr' }, txt), el('div', { class: 'btns' }, el('button', { class: 'btn p', onclick: () => { if (!speak(txt, DRIVER[L][1])) toast(t('y.novoice')); } }, t('y.speak')), sel)); };
   P.replaceChildren(...H(arrived ? 'o.done' : s < 3 ? 'hd.hurry' : 'hd.fine', arrived ? 'hd.donep' : s <= 0 ? 'hd.over' : 'hd.p', { h: Math.max(0, n(s)), o: t('o.' + best, { m: cur.route[2] }) }), alert(), el('h3', { style: 'margin-top:28px' }, t('hd.jobs')), el('p', { class: 'note' }, t('hd.jobsp')), el('ul', { class: 'jobs' }, ...JOBS.map(j => el('li', {}, el('label', { class: 'ck' }, el('input', { type: 'checkbox', checked: done.has(j), onchange: e => { e.target.checked ? done.add(j) : done.delete(j); store(key, [...done].join(',')); tell(); } }), el('span', {}, t('hd.j.' + j, { t: trip.crop.opt.toFixed(0), a: trip.crop.safe[0], b: trip.crop.safe[1] })))))), count, el('div', { class: 'btns' }, el('button', { class: 'btn', onclick: () => go('alerts') }, t('hd.see'))));
+}
+// the hub sends out first whatever has the least time left, not whatever came in first
+function hub(P, { loads, getTrip, open, cur }) {
+  const rows = loads.map(b => { const T = getTrip(b), a = analyse(T, Math.min(b.now ?? T.total, T.total)); return { b, T, a, left: Math.max(0, n(a.stallAtMandi.mid)) }; }).sort((x, y) => x.left - y.left);
+  P.replaceChildren(...H('hh.h', 'hh.p'), el('div', { class: 'scroll', style: 'max-height:none' }, el('table', { class: 'al arr' }, el('thead', {}, el('tr', {}, ...['ht.load', 'k.temp', 'k.left'].map(k => el('th', {}, t(k))))), el('tbody', {}, ...rows.map(r => el('tr', { class: r.b === cur ? 'here' : '' }, el('td', {}, el('button', { class: 'lnk', onclick: () => open(r.b.id) }, cropName(r.T.crop)), el('small', {}, r.b.id)), el('td', { class: 'num' }, `${r.a.avg.toFixed(1)} °C`), el('td', { class: 'num' }, `${r.left} ${t('u.h')}`)))))), el('div', { class: 'btns' }, el('a', { class: 'btn p', href: 'easy.html#hub' }, t('td.hub'))));
 }
 function trader(P, { loads, getTrip, store, save, open, cur }) {
   const D = (() => { try { return JSON.parse(store('calls') || '{}'); } catch { return {}; } })(), rows = loads.map(b => { const T = getTrip(b), a = analyse(T); return { b, T, a, g: grade(a), pay: (b.price ?? T.crop.price) * share(a), sell: Math.max(0, n(a.stallAtMandi.low)) }; }).sort((x, y) => x.sell / x.a.sell - y.sell / y.a.sell);
