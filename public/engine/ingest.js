@@ -22,6 +22,6 @@ export function toTrip(parsed, base) {
   const rh = lane(() => true, 'rh').map(x => x ?? base.crop.rh[0]); let legs;
   if (parsed.staged) { const first = {}; parsed.good.forEach(g => { first[g.st] ??= g.h; }); legs = STAGES.filter(x => x.id in first).sort((a, b) => first[a.id] - first[b.id]).map(x => ({ ...x, planned: x.hours, from: first[x.id] })); legs[0].from = 0; legs.forEach((l, i) => { l.to = legs[i + 1]?.from ?? total; l.planned = Math.min(l.planned, l.to - l.from); if (l.to - l.from > l.hours) l.planned = l.hours; }); }
   else legs = [{ id: 'trip', name: 'Whole trip', holder: 'Not given', kind: 'reefer', hours: total, planned: total, from: 0, to: total }];
-  return { ...base, legs, total, time: Array.from({ length: n }, (_, i) => i * STEP), temp, truth: null, rh, imported: true, untraced: !parsed.staged, faults: [] };
+  return { ...base, legs, total, time: Array.from({ length: n }, (_, i) => i * STEP), temp, truth: null, rh, imported: true, untraced: !parsed.staged, air: parsed.good.some(x => x.rh != null), faults: [] };
 }
 export const toCSV = t => 'time,probe,temp,rh,stage\n' + t.time.flatMap((h, i) => t.temp.map((x, k) => `${h.toFixed(3)},${PROBES[k].id},${x[i] ?? ''},${t.rh[i]},${(t.legs.find(l => h < l.to - 1e-9) || t.legs[t.legs.length - 1]).id}`)).join('\n');

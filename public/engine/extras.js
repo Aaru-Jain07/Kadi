@@ -1,8 +1,8 @@
 // Tools built on the same answer: alarm comparison, loss sharing, "what if", trip planning, and the all-loads view.
-import { analyse, excursions } from './analyse.js'; import { simulate, STEP } from './sim.js'; import { riskOf, priceShare } from './shelf.js';
+import { analyse, excursions } from './analyse.js'; import { simulate, STEP } from './sim.js'; import { riskOf, priceShare } from './shelf.js'; import { airSpells } from './air.js';
 // Every time a plain limit alarm would ring on this trip, and whether it was worth stopping for
 export function simpleRings(trip, A, upto = A.upto) {
-  const [lo, hi] = trip.crop.safe, out = []; let cur = null, gap = 0;
+  const [lo, hi] = trip.limits?.temp || trip.crop.safe, out = []; let cur = null, gap = 0;
   for (let i = 0; i < upto; i++) { const k = trip.temp.findIndex(x => x[i] != null && (x[i] > hi || x[i] < lo)); if (k >= 0) { cur ||= { from: trip.time[i], probe: k }; cur.to = trip.time[i] + STEP; gap = 0; } else if (cur && ++gap > 3) { out.push(cur); cur = null; } }
   if (cur) out.push(cur);
   const all = out.flatMap(r => trip.legs.filter(l => l.from < r.to - 1e-9 && l.to > r.from + 1e-9).map(l => ({ from: Math.max(r.from, l.from), to: Math.min(r.to, l.to), stage: l.id }))), b = trip.legs.findIndex(l => l.id === A.broken?.id);
@@ -34,4 +34,4 @@ export function planner(crop, weather) {
 export function fleet(items) { const rows = items.filter(x => !x.trip.untraced && x.trip.legs.length === 6).map(({ batch, trip, A }) => ({ batch, trip, A, cells: A.blame.stages.map(s => s.caused) })), n = rows[0]?.cells.length || 0, total = Array.from({ length: n }, (_, i) => rows.reduce((a, r) => a + r.cells[i], 0)); return { rows, total, worst: total.indexOf(Math.max(...total)) }; }
 // Alert list: one line per spell outside the range, with how long, how far and where
 export function alertLog(trip, A) { return A.excursions.map(e => ({ ...e, kind: e.fieldHeat ? 'field' : A.broken?.id === e.stage ? 'broke' : 'out' })).sort((a, b) => a.from - b.from || a.probe - b.probe); }
-export const alertCSV = (trip, A) => 'zone,stage,from_hour,to_hour,minutes,peak_c,degree_hours,side,type\n' + alertLog(trip, A).map(e => [`P${e.probe + 1}`, e.stage, e.from.toFixed(2), e.to.toFixed(2), e.minutes, e.peak.toFixed(1), e.degH.toFixed(1), e.side, e.kind].join(',')).join('\n');
+export const alertCSV = (trip, A) => 'zone,stage,from_hour,to_hour,minutes,peak_c,degree_hours,side,type\n' + alertLog(trip, A).map(e => [`P${e.probe + 1}`, e.stage, e.from.toFixed(2), e.to.toFixed(2), e.minutes, e.peak.toFixed(1), e.degH.toFixed(1), e.side, e.kind].join(',')).concat(airSpells(trip, A.temps, A.upto).map(e => ['AIR', e.stage, e.from.toFixed(2), e.to.toFixed(2), e.minutes, e.peak.toFixed(0) + '%RH', '', e.side, e.open ? 'field' : 'out'].join(','))).join('\n');

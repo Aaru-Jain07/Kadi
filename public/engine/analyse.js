@@ -37,7 +37,7 @@ function clean(trip, bad, upto) {
 }
 // 2. Out-of-range spells, with how long and how far
 export function excursions(trip, temps, upto) {
-  const [lo, hi] = trip.crop.safe, L = [];
+  const [lo, hi] = trip.limits?.temp || trip.crop.safe, L = [];
   temps.forEach((x, k) => {
     let cur = null, gap = 0;
     const end = () => { if (cur && cur.minutes >= 15) L.push(cur); cur = null; gap = 0; };

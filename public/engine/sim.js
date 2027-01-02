@@ -20,8 +20,8 @@ export function envOf(crop, stage, clock, w) {
     case 'open': return { T: a + sun, rh: 58 };
     case 'dock': return { T: a + sun, rh: 48 };
     case 'shade': return { T: a, rh: 62 };
-    case 'precool': return { T: Math.max(crop.opt - 1, crop.chill + 1), rh: 92 };
-    default: return { T: crop.opt, rh: 90 };
+    case 'precool': return { T: Math.max(crop.opt - 1, crop.chill + 1), rh: crop.rh[1] < 80 ? crop.rh[1] : 92 };
+    default: return { T: crop.opt, rh: crop.rh[1] < 80 ? (crop.rh[0] + crop.rh[1]) / 2 : 90 }; // onion, garlic and ginger travel in dry air
   }
 }
 // faults: {type, stage, at (fraction of stage) or atH (hour of the trip), hours, probe, value}

@@ -7,7 +7,7 @@ export const KEYS = {
   'ps.1': ['Take in readings for each batch', 'हर माल की रीडिंग लेना', 'प्रत्येक मालाच्या नोंदी घेणे'],
   'ps.1a': ['A simulator sends four zones every 5 minutes. You can also upload a CSV from any logger.', 'सिम्युलेटर हर 5 मिनट में चार हिस्सों की रीडिंग भेजता है। किसी भी लॉगर की CSV भी डाल सकते हैं।', 'सिम्युलेटर दर 5 मिनिटांनी चार भागांच्या नोंदी पाठवतो. कोणत्याही लॉगरची CSV ही टाकता येते.'],
   'ps.2': ['Flag readings outside the safe range, with duration', 'सीमा से बाहर की रीडिंग, अवधि के साथ', 'मर्यादेबाहेरील नोंदी, कालावधीसह'],
-  'ps.2a': ['Each alert says which zone, how long, how far out, and who was holding the load.', 'हर अलर्ट बताता है कौन सा हिस्सा, कितनी देर, कितना बाहर, और माल किसके पास था।', 'प्रत्येक इशारा सांगतो कोणता भाग, किती वेळ, किती बाहेर आणि माल कोणाकडे होता.'],
+  'ps.2a': ['Temperature and humidity. Each alert says how long, how far out, and who was holding the load. The limits can be changed for each crop.', 'तापमान और नमी दोनों। हर अलर्ट बताता है कितनी देर, कितना बाहर, और माल किसके पास था। हर फसल की सीमा बदली जा सकती है।', 'तापमान आणि आर्द्रता दोन्ही. प्रत्येक इशारा सांगतो किती वेळ, किती बाहेर आणि माल कोणाकडे होता. प्रत्येक पिकाची मर्यादा बदलता येते.'],
   'ps.3': ['Score the spoilage risk and show the journey', 'ख़राबी का ख़तरा और सफ़र दिखाना', 'नासाडीचा धोका आणि प्रवास दाखवणे'],
   'ps.3a': ['One number out of 100, on a chain of six holders from farm to mandi.', '100 में से एक अंक, खेत से मंडी तक छह लोगों की कड़ी पर।', '100 पैकी एक आकडा, शेत ते मंडई सहा जणांच्या साखळीवर.'],
   'ps.4': ['Predict shelf life for each crop', 'हर फसल की शेल्फ़-लाइफ़ का अनुमान', 'प्रत्येक पिकाच्या शेल्फ-लाइफचा अंदाज'],
