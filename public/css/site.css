@@ -62,3 +62,5 @@ body.hudon .bf-btn{bottom:150px}.bf-panel{position:fixed;right:18px;bottom:104px
 @media(max-width:760px){.hero{width:auto;background:linear-gradient(rgba(244,248,247,.985) 0,rgba(244,248,247,.985) 560px,rgba(244,248,247,0) 660px);padding-top:76px}.hero h1{font-size:38px!important}.who3h{grid-template-columns:1fr 1fr;gap:9px}.who3h img{height:86px;object-position:50% 26%}.who3h b{font-size:15px;padding:7px 4px 8px}.hero .row{margin-top:.8em!important}}
 .who3h img[src*=p_hub]{object-position:50% 8%!important}.who3h img[src*=p_driver],.who3h img[src*=p_trader]{object-position:50% 46%!important}.hero h1{max-width:8.2em}
 @media(max-width:760px){.hero{padding-top:88px}}
+
+@media(max-width:760px){.bf-btn{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}.bf-btn.away{transform:translateY(30px);opacity:0;pointer-events:none}}

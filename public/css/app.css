@@ -60,4 +60,7 @@ dialog#pal{width:min(560px,calc(100vw - 24px));margin-top:10vh;padding:20px;bord
 
 .tabs .mr{border-style:dashed;justify-content:center;text-align:center}.ctl2 .xt,.main.few .acts{display:none}.main:not(.few) .ctl2 .xt{display:inline-flex}.main.few .ctl2 small{display:none}
 
-@media(max-width:760px){.you{padding-right:78px}}
+@media(max-width:760px){.bf-btn{top:54px!important;bottom:auto!important;right:10px;width:48px;height:54px}}
+
+.now.watch{border-color:var(--amber);background:#fdf0d8}.seal::before{flex:none}
+@media(max-width:760px){.ph{padding-right:56px}.ar6 thead{display:none}.ar6 tbody,.ar6{display:block}.ar6 tr{display:grid;grid-template-columns:1fr auto auto;gap:4px 16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.ar6 td{border:0;padding:0 4px}.ar6 td:nth-child(2){display:none}.ar6 td:nth-child(5),.ar6 td:nth-child(6){grid-row:2}.ar6 td:nth-child(5){font-weight:700}.ar6 td:nth-child(6){grid-column:2/-1;justify-self:end}.ar6 .here{background:var(--coldw)}}

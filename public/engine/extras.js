@@ -21,7 +21,7 @@ export function without(trip, A, id, { qty = 1000, price = trip.crop.price } = {
 }
 // Money lost to handling, split by the hours each holder cost. Under an hour is treated as normal wear.
 export function settle(trip, A, o = {}) {
-  const qty = o.qty ?? 1000, price = o.price ?? trip.crop.price, L = A.blame.stages.filter(s => s.caused >= 1), hours = L.reduce((a, s) => a + s.caused, 0), val = u => qty * price * priceShare(Math.max(0, trip.crop.lifeH - u), A.need), loss = trip.untraced ? 0 : Math.max(0, val(Math.max(0, A.usedAtMandi - hours)) - val(A.usedAtMandi));
+  const qty = o.qty ?? 1000, price = o.price ?? trip.crop.price, L = A.blame.stages.filter(s => s.caused >= 1 && !(trip.real && s.id === 'farm')), hours = L.reduce((a, s) => a + s.caused, 0), val = u => qty * price * priceShare(Math.max(0, trip.crop.lifeH - u), A.need), loss = trip.untraced ? 0 : Math.max(0, val(Math.max(0, A.usedAtMandi - hours)) - val(A.usedAtMandi));
   return { loss, hours, parts: trip.untraced ? [] : L.map(s => ({ id: s.id, holder: s.holder, gap: !!trip.gaps?.[s.id], hours: s.caused, share: s.caused / hours, amount: loss * s.caused / hours })) };
 }
 // Risk for every pairing of start time and hub wait

@@ -104,7 +104,7 @@ We planted faults in about 400 simulated trips for each row, so the true answer 
 
 These trips have a sensor reading every five minutes. Real loads with a few hand readings are less certain.
 
-For loads passed by hand, the name also follows the cause: someone who takes a hot load and cools it is not named for the heat (`cause()` in `engine/passport.js`). If a handover was skipped, Kadi names nobody.
+For loads passed by hand, the name also follows the cause: someone who takes a hot load and cools it is not named for the heat (`cause()` in `engine/passport.js`). If a handover was skipped, Kadi names nobody. Time a load waits at the farm is shown but never blamed or charged to anyone.
 
 ```mermaid
 flowchart LR
